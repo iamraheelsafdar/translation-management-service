@@ -2,12 +2,12 @@
 
 namespace App;
 
-use App\DTOs\Logs\ErrorLogDTO;
-use App\Models\ErrorLog;
-use App\Models\RequestLog;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Response;
 use Symfony\Component\HttpFoundation\Response as ResponseAlias;
+use Illuminate\Http\JsonResponse;
+use App\DTOs\Logs\ErrorLogDTO;
+use Illuminate\Http\Response;
+use App\Models\RequestLog;
+use App\Models\ErrorLog;
 use Throwable;
 
 class Helper
@@ -15,7 +15,7 @@ class Helper
     public static function successResponse(
         mixed $data = null,
         string $message = 'Request completed successfully.',
-        int $status = Response::HTTP_OK
+        int $status = ResponseAlias::HTTP_OK
     ): JsonResponse {
         return self::finalResponse($status, [
             'message' => $message,
@@ -26,7 +26,7 @@ class Helper
     public static function errorResponse(
         string $message = 'Something went wrong.',
         mixed $errors = null,
-        int $status = Response::HTTP_BAD_REQUEST
+        int $status = ResponseAlias::HTTP_BAD_REQUEST
     ): JsonResponse {
         return self::finalResponse($status, [
             'message' => $message,
